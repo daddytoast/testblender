@@ -1,4 +1,8 @@
-"""Build with: blender -b -t 2 --python-exit-code 1 --python scripts/build_mug.py."""
+"""Paste into Blender's Text Editor and click Run Script.
+
+To generate builds/mug.blend from the repository root:
+blender -b -t 2 --python-exit-code 1 --python scripts/build_mug.py
+"""
 
 import math
 from pathlib import Path
@@ -96,8 +100,9 @@ def verify_mesh(mesh):
     topology.free()
 
 
-def main():
-    bpy.ops.wm.read_factory_settings(use_empty=True)
+def main(output=None):
+    if output is not None:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 0.001
@@ -105,6 +110,8 @@ def main():
 
     mug = body()
     grip = handle()
+    for obj in bpy.context.selected_objects:
+        obj.select_set(False)
     bpy.context.view_layer.objects.active = mug
     mug.select_set(True)
     union = mug.modifiers.new("Соединение с ручкой", "BOOLEAN")
@@ -139,10 +146,14 @@ def main():
                 view.shading.color_type = "MATERIAL"
                 view.clip_end = 2000
 
-    output = Path(__file__).resolve().parents[1] / "builds" / "mug.blend"
-    bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(output), compress=True)
+    if output is not None:
+        bpy.context.preferences.filepaths.save_version = 0
+        bpy.ops.wm.save_as_mainfile(filepath=str(output), compress=True)
 
 
 if __name__ == "__main__":
-    main()
+    script_path = globals().get("__file__")
+    if bpy.app.background and script_path and Path(script_path).is_file():
+        main(Path(script_path).resolve().parents[1] / "builds" / "mug.blend")
+    else:
+        main()
