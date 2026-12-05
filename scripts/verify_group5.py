@@ -1,220 +1,159 @@
 # -*- coding: utf-8 -*-
-"""
-Автоматическая проверка Группы 5 ("NK.5_Печать"), нанизанной на
-полную цепочку Группа1 -> 2 -> 3 -> 5 (Группа 4 удалена из проекта,
-правки 220926).
+"""Verify the complete Group 1 → 2 → 3 → 4 → 5 print pipeline.
 
-Запуск:
-    blender --background --python scripts/verify_group5.py -- <out_dir>
+Run: blender -b --python-exit-code 1 --python scripts/verify_group5.py -- <out_dir>
 """
-import math
-import os
+from collections import defaultdict
+from pathlib import Path
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 import bpy
+
 from build_group1_axis import build as build_axis
 from build_group2_profile import build as build_profile
-from build_group3_shell import build_all_groups as build_shell_all
-from build_group5_print import build_all_groups as build_print_all
+from build_group3_shell import build_all_groups as build_shell, build_demo_object
+from build_group4_inserts import ATTACHMENT, CUT_FEMALE, CUT_MALE, PART, REMOVE, SHELLS, preview
+from build_group5_print import PRINT_NAME, build_print_pipeline, evaluate_output
+from verify_group4 import inspect, mating_clear, same_surface
 
 
-def socket_identifier(tree, name, in_out='OUTPUT'):
-    for item in tree.interface.items_tree:
-        if item.item_type == 'SOCKET' and item.in_out == in_out and item.name == name:
-            return item.identifier
-    raise KeyError(name)
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
 
 
-def set_input(node, tree, name, value):
-    ident = socket_identifier(tree, name, 'INPUT')
-    node.inputs[ident].default_value = value
+def mounts(mesh):
+    """Return original welded attachments, excluding joints added after the cut."""
+    ids, kinds = mesh.attributes[ATTACHMENT].data, mesh.attributes[PART].data
+    result = defaultdict(list)
+    for face in mesh.polygons:
+        if 0 < kinds[face.index].value < CUT_MALE:
+            result[ids[face.index].value].append(face)
+    require(0 not in result, "При разрезе потеряна метка закладной")
+    return result
 
 
-def bake_output_as_attribute(obj_mod, tree, name, attr_name):
-    ident = socket_identifier(tree, name, 'OUTPUT')
-    key = f"{ident}_attribute_name"
-    if key in obj_mod.keys():
-        obj_mod[key] = attr_name
-        return attr_name
-    return None
+def verify_mounts(result, count):
+    for half in result.halves:
+        expected = mounts(half.data)
+        require(len(expected) == 9, f"{half.name}: ожидалось девять исходных закладных")
+        actual = {}
+        for end in (("Низ", "Верх") if count == 2 else ("Низ",)):
+            segment = result.segments[half.name + "_" + end]
+            for key, faces in mounts(segment.data).items():
+                require(key not in actual, f"{half.name}, закладная {key}: разрезана между сегментами")
+                actual[key] = (end, segment.data, faces)
+        require(set(actual) == set(expected), f"{half.name}: изменился состав закладных")
+        for key, faces in expected.items():
+            end, data, final = actual[key]
+            if count == 2:
+                distances = [(half.data.vertices[i].co - result.point).dot(result.normal)
+                             for face in faces for i in face.vertices]
+                limit = result.margin - 0.001
+                require(min(distances) >= limit or max(distances) <= -limit,
+                        f"{half.name}, закладная {key}: попала в зону разреза")
+                target = "Верх" if min(distances) > 0 else "Низ"
+                require(target == end, f"{half.name}, закладная {key}: неверный сегмент")
+            require(same_surface(half.data, faces, data, final),
+                    f"{half.name}, закладная {key}: изменились грани после разреза")
 
 
-def read_attr(mesh, attr_name):
-    if attr_name not in mesh.attributes:
-        return None
-    data = mesh.attributes[attr_name].data
-    if len(data) == 0:
-        return None
-    d0 = data[0]
-    for prop in ("value", "vector", "color"):
-        if hasattr(d0, prop):
-            return getattr(d0, prop)
-    return None
+def verify_cut_joint_surface(obj):
+    source = bpy.data.objects["Вход — " + obj.name].data
+    target = obj.data
+    marked = source.attributes[REMOVE].data
+    types = target.attributes[PART].data
+    kept = [p for p in source.polygons if not marked[p.index].value]
+    restored = [p for p in target.polygons if types[p.index].value < CUT_MALE]
+    return same_surface(source, kept, target, restored)
 
 
-def mesh_stats(me):
-    verts = [v.co.copy() for v in me.vertices]
-    if not verts:
-        return {"n": 0, "bbox": (0, 0, 0)}
-    xs = [v.x for v in verts]; ys = [v.y for v in verts]; zs = [v.z for v in verts]
-    return {"n": len(verts), "bbox": (max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs))}
+def verify_guard(shell):
+    host, _, master, _, _, g3 = shell
+    node = next(n for n in master.nodes if n.type == "GROUP" and n.node_tree.name == PRINT_NAME)
+    angle = node.inputs["Наклон_шва_град"]
+    original = angle.default_value
+    angle.default_value = 0.0
+    try:
+        protected = evaluate_output(host, master, node.outputs["Перед_Низ"])
+        diagnostic = evaluate_output(host, master, g3.outputs["Перед"],
+                                     (("nk5_safe", node.outputs["Провер_ВСЕ_OK"], "BOOLEAN"),))
+        try:
+            require(not protected.vertices and not diagnostic.attributes["nk5_safe"].data[0].value,
+                    "Группа 5 пропустила разрез по закладной")
+        finally:
+            bpy.data.meshes.remove(protected)
+            bpy.data.meshes.remove(diagnostic)
+    finally:
+        angle.default_value = original
 
 
-def build_full_master():
-    """Полная цепочка Группа 1 -> 2 -> 3 -> 5 (Группа 4 удалена из
-    проекта, правки 220926 - были только закладные под хомуты/магниты,
-    больше не нужны без пазов/креплений)."""
-    axis_tree = build_axis()
-    profile_tree = build_profile()
-    shell_tree = build_shell_all()
-    print_tree = build_print_all()
-
-    name = "NK_Group5_Demo"
-    if name in bpy.data.objects:
-        bpy.data.objects.remove(bpy.data.objects[name], do_unlink=True)
-    mesh = bpy.data.meshes.new(name + "_mesh")
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.collection.objects.link(obj)
-
-    mod = obj.modifiers.new("NK_Master", "NODES")
-    master = bpy.data.node_groups.new("NK.Master_full5", "GeometryNodeTree")
-    master.interface.new_socket(name="Geometry", in_out='OUTPUT', socket_type='NodeSocketGeometry')
-    mod.node_group = master
-
-    gout = master.nodes.new("NodeGroupOutput"); gout.location = (1600, 0)
-    g1 = master.nodes.new("GeometryNodeGroup"); g1.node_tree = axis_tree; g1.location = (-800, 0)
-    g2 = master.nodes.new("GeometryNodeGroup"); g2.node_tree = profile_tree; g2.location = (-400, 0)
-    g3 = master.nodes.new("GeometryNodeGroup"); g3.node_tree = shell_tree; g3.location = (0, 0)
-    g5 = master.nodes.new("GeometryNodeGroup"); g5.node_tree = print_tree; g5.location = (800, 0)
-
-    master.links.new(g1.outputs["Ось_кривая"], g2.inputs["Ось_кривая"])
-    master.links.new(g1.outputs["Факт_длина_дуги_мм"], g2.inputs["Длина_сегмента_мм"])
-    master.links.new(g1.outputs["Сторона_ноги"], g2.inputs["Сторона_ноги"])
-    master.links.new(g2.outputs["Профиль_точки"], g3.inputs["Профиль_точки"])
-    master.links.new(g2.outputs["Точек_в_кольце"], g3.inputs["Точек_в_кольце"])
-
-    master.links.new(g3.outputs["Перед"], g5.inputs["Перед"])
-    master.links.new(g3.outputs["Зад"], g5.inputs["Зад"])
-    master.links.new(g1.outputs["Точка_A"], g5.inputs["Точка_A"])
-    master.links.new(g1.outputs["Точка_B"], g5.inputs["Точка_B"])
-
-    master.links.new(g5.outputs["VIS_Вместе"], gout.inputs["Geometry"])
-
-    if "Провер_ВСЕ_OK" not in [s.name for s in master.interface.items_tree
-                                if s.item_type == 'SOCKET' and s.in_out == 'OUTPUT']:
-        master.interface.new_socket(name="Провер_ВСЕ_OK", in_out='OUTPUT', socket_type='NodeSocketBool')
-        master.interface.new_socket(name="Провер_Отчёт", in_out='OUTPUT', socket_type='NodeSocketString')
-        master.interface.new_socket(name="Число_сегментов", in_out='OUTPUT', socket_type='NodeSocketInt')
-    master.links.new(g5.outputs["Провер_ВСЕ_OK"], gout.inputs["Провер_ВСЕ_OK"])
-    master.links.new(g5.outputs["Провер_Отчёт"], gout.inputs["Провер_Отчёт"])
-    master.links.new(g5.outputs["Число_сегментов"], gout.inputs["Число_сегментов"])
-
-    return obj, mod, master, g1, g2, g3, g5, print_tree
-
-
-def run_case(label, g5_params, out_dir):
-    obj, mod, master, g1, g2, g3, g5, print_tree = build_full_master()
-
-    for k, v in g5_params.items():
-        set_input(g5, print_tree, k, v)
-
-    bake_output_as_attribute(mod, master, "Провер_ВСЕ_OK", "chk_ok")
-    bake_output_as_attribute(mod, master, "Число_сегментов", "chk_n")
-
-    bpy.context.view_layer.update()
-    deps = bpy.context.evaluated_depsgraph_get()
-    obj_eval = obj.evaluated_get(deps)
-    me = obj_eval.to_mesh()
-    stats = mesh_stats(me)
-    chk_ok = read_attr(me, "chk_ok")
-    chk_n = read_attr(me, "chk_n")
-    obj_eval.to_mesh_clear()
-
-    print(f"=== Кейс: {label} ===")
-    print(f"  Параметры: {g5_params}")
-    print(f"  Вершин VIS_Вместе: {stats['n']}")
-    print(f"  BBox (X,Y,Z) мм: {tuple(round(c,1) for c in stats['bbox'])}")
-    print(f"  Число_сегментов = {chk_n}")
-    print(f"  Провер_ВСЕ_OK = {chk_ok}")
-
-    import bmesh
-    gout_master = [n for n in master.nodes if n.bl_idname == 'NodeGroupOutput'][0]
-    for outname in ["Перед_Низ", "Перед_Верх", "Зад_Низ", "Зад_Верх"]:
-        master.links.new(g5.outputs[outname], gout_master.inputs["Geometry"])
-        deps = bpy.context.evaluated_depsgraph_get()
-        oe = obj.evaluated_get(deps)
-        me2 = oe.to_mesh()
-        bm = bmesh.new(); bm.from_mesh(me2)
-        boundary = [e for e in bm.edges if len(e.link_faces) != 2]
-        vol = bm.calc_volume(signed=True) if len(me2.vertices) > 0 else 0.0
-        print(f"  {outname}: verts={len(me2.vertices)} boundary_edges={len(boundary)} "
-              f"signed_vol={round(vol,1)}")
-        bm.free()
-        oe.to_mesh_clear()
-    master.links.new(g5.outputs["VIS_Вместе"], gout_master.inputs["Geometry"])
-
-    # render
-    os.makedirs(out_dir, exist_ok=True)
+def run_case(label, parameters, count, expect_relocation=None):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
-    scene.render.engine = 'BLENDER_WORKBENCH'
-    scene.render.resolution_x = 700
-    scene.render.resolution_y = 900
-    scene.render.filepath = os.path.join(out_dir, f"group5_{label}.png")
+    scene.unit_settings.system = "METRIC"
+    scene.unit_settings.scale_length = 0.001
+    sources = bpy.data.collections.new("Исходники портов")
+    scene.collection.children.link(sources)
+    materials = [bpy.data.materials.new(name) for name in ("Оболочка", "Закладные")]
+    materials[0].diffuse_color = (0.22, 0.42, 0.63, 1)
+    materials[1].diffuse_color = (0.96, 0.42, 0.09, 1)
+    shell = build_demo_object(build_axis(), build_profile(), build_shell())
+    print(f"\n=== {label} {parameters} ===", flush=True)
+    result = build_print_pipeline(shell, sources, materials, parameters)
+    require(len(result.segments) == 2 * count, f"{label}: неверное число сегментов")
+    if expect_relocation is not None:
+        require(bool(result.relocations) == expect_relocation, f"{label}: неверный план переноса")
+    print(f"Переносов: {len(result.relocations)}")
+    for side, kind, phi, start, end, sign in result.relocations:
+        target = "Верх" if sign > 0 else "Низ"
+        print(f"  {SHELLS[side]}, тип {kind}, φ={phi}: Factor {start:.4f} → {end:.4f}, {target}")
+    verify_mounts(result, count)
 
-    bbox = stats["bbox"]
-    cz = bbox[2] / 2.0 if bbox[2] else 175.0
-    cam_data = bpy.data.cameras.new("Cam")
-    cam_data.type = 'ORTHO'
-    cam_data.ortho_scale = max(bbox[2], 200) * 1.3
-    cam = bpy.data.objects.new("Cam", cam_data)
-    bpy.context.collection.objects.link(cam)
-    cam.location = (900, 0, cz)
-    cam.rotation_euler = (math.radians(90), 0, math.radians(90))
-    scene.camera = cam
-
-    light_data = bpy.data.lights.new("Sun", type='SUN')
-    light_data.energy = 3.0
-    light = bpy.data.objects.new("Sun", light_data)
-    bpy.context.collection.objects.link(light)
-    light.rotation_euler = (math.radians(55), 0, math.radians(35))
-
-    bpy.ops.render.render(write_still=True)
-
-    bpy.data.objects.remove(cam, do_unlink=True)
-    bpy.data.cameras.remove(cam_data)
-    bpy.data.objects.remove(light, do_unlink=True)
-    bpy.data.lights.remove(light_data)
-
-    return {"label": label, "bbox": stats["bbox"], "ok": chk_ok, "n": chk_n, "verts": stats["n"]}
+    use_joints = count == 2 and parameters.get("Соединения_торцов", True)
+    for key, obj in result.segments.items():
+        valid, features = inspect(obj)
+        require(valid, f"{key}: некорректный меш")
+        end = CUT_MALE if key.endswith("_Верх") else CUT_FEMALE
+        expected = 1 if key.startswith("Перед") else 2
+        require(features[end] == (expected if use_joints else 0), f"{key}: нарушено торцевое соединение")
+        if use_joints:
+            require(verify_cut_joint_surface(obj), f"{key}: изменилась поверхность вне сварочных портов")
+    require(mating_clear(*result.halves), "Пересечение закладных Перед/Зад")
+    if count == 2:
+        for name in SHELLS:
+            require(mating_clear(result.segments[name + "_Верх"], result.segments[name + "_Низ"]),
+                    f"{name}: пересечение поперечных соединений")
+    if label == "default":
+        verify_guard(shell)
+    bpy.data.objects.remove(shell[0], do_unlink=True)
+    for obj in {*sources.objects, *result.halves} - set(result.segments.values()):
+        obj.hide_render = True
+        obj.hide_set(True)
+    return result
 
 
 def main():
-    argv = sys.argv
-    out_dir = argv[argv.index("--") + 1] if "--" in argv else "/tmp/nk_preview5"
-
-    bpy.context.scene.unit_settings.system = 'METRIC'
-    bpy.context.scene.unit_settings.scale_length = 0.001
-
-    results = []
-    results.append(run_case("default", {}, out_dir))  # 350мм / 256мм printer -> 2 segments
-    results.append(run_case("fits_whole", {"Печать_Z_мм": 400.0}, out_dir))  # 1 segment
-    results.append(run_case("no_tilt", {"Наклон_шва_град": 0.0}, out_dir))
-    results.append(run_case("steep_tilt", {"Наклон_шва_град": 22.0}, out_dir))
-
-    print("\n=== ИТОГ ===")
-    all_ok = True
-    for r in results:
-        status = "OK" if r["ok"] else "FAIL/None"
-        if not r["ok"]:
-            all_ok = False
-        print(f"  {r['label']:12s} bbox={tuple(round(c,1) for c in r['bbox'])} "
-              f"segments={r['n']} verts={r['verts']} check={status}")
-    print("ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ" if all_ok else "ЕСТЬ ПРОВАЛЕННЫЕ ПРОВЕРКИ")
-
-    blend_path = os.path.join(out_dir, "group5_print.blend")
-    bpy.ops.wm.save_as_mainfile(filepath=blend_path)
-    print(f"Сохранено: {blend_path}")
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    out_dir = Path(args[0]) if args else Path("/tmp/nk_preview5")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cases = (
+        ("fits_whole", {"Печать_Z_мм": 400.0}, 1, False),
+        ("no_tilt", {"Наклон_шва_град": 0.0}, 2, True),
+        ("steep_tilt", {"Наклон_шва_град": 22.0}, 2, None),
+        ("no_joints", {"Соединения_торцов": False}, 2, True),
+        ("default", {}, 2, True),
+    )
+    for label, params, count, relocation in cases:
+        result = run_case(label, params, count, relocation)
+        preview(list(result.segments.values()), filepath=out_dir.resolve() / f"group5_{label}.png",
+                print_layout=True)
+        print(f"{label}: OK")
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(out_dir.resolve() / "group5_print.blend"))
+    print("Провер_ВСЕ_OK=True")
 
 
 if __name__ == "__main__":

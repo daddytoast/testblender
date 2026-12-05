@@ -41,7 +41,10 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dataclasses import dataclass
 import bpy
+from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 from nodes_common import (
     new_group, add_input, add_output, add_node, make_frame, link,
     out_sock, in_sock,
@@ -197,6 +200,75 @@ def build_cut(cap_tree):
 # ----------------------------------------------------------------------
 # 3) NK.5_Печать (верхний уровень)
 # ----------------------------------------------------------------------
+
+PRINT_INPUTS = (
+    ("Соединения_торцов", "Bool", True, None, None),
+    ("Запас_до_закладных_мм", "Float", 1.0, 0.1, 5.0),
+    ("Ширина_площадки_мм", "Float", 15.0, 14.0, 18.0),
+    ("Длина_площадки_мм", "Float", 12.0, 11.0, 15.0),
+    ("Высота_площадки_мм", "Float", 5.0, 5.0, 8.0),
+    ("Глубина_фальца_мм", "Float", 1.2, 0.8, 1.8),
+    ("Ширина_фальца_мм", "Float", 2.4, 1.8, 3.2),
+    ("Диаметр_штифта_мм", "Float", 4.0, 3.0, 4.0),
+    ("Длина_штифта_мм", "Float", 6.0, 4.0, 8.0),
+    ("Глубина_гнезда_мм", "Float", 7.0, 5.0, 10.0),
+    ("Зазор_штифта_мм", "Float", 0.15, 0.1, 0.4),
+)
+
+
+def protect_inserts(tree, geometry, plane_point, plane_normal, margin, side, y):
+    """Report any feature edge that enters or crosses the cut clearance band."""
+    def node(kind, suffix, title, x, dy=0, **properties):
+        return add_node(tree, kind, f"V5.{side}{suffix}", title, x, y + dy, **properties)
+
+    attribute = node("GeometryNodeInputNamedAttribute", "a", "Метки закладных", -330, data_type="INT")
+    attribute.inputs["Name"].default_value = "nk4_feature"
+    separate = node("GeometryNodeSeparateGeometry", "b", "Грани закладных", -120, domain="FACE")
+    tree.links.new(geometry, separate.inputs["Geometry"])
+    link(tree, attribute, "Attribute_Int", separate, "Selection")
+    edges = node("GeometryNodeInputMeshEdgeVertices", "c", "Концы рёбер", -330, -210)
+    distances = []
+    for i, socket in enumerate(("Position 1", "Position 2")):
+        offset = node("ShaderNodeVectorMath", f"d{i}", "Смещение от разреза", -120, -240 - i * 230,
+                      operation="SUBTRACT")
+        link(tree, edges, socket, offset, "Vector")
+        tree.links.new(plane_point, in_sock(offset, "Vector_001"))
+        dot = node("ShaderNodeVectorMath", f"e{i}", "Расстояние со знаком", 100, -240 - i * 230,
+                   operation="DOT_PRODUCT")
+        link(tree, offset, "Vector", dot, "Vector")
+        tree.links.new(plane_normal, in_sock(dot, "Vector_001"))
+        distances.append(dot)
+    negative = node("ShaderNodeMath", "f", "Нижняя граница", 100, -720, operation="MULTIPLY")
+    tree.links.new(margin, in_sock(negative, "Value"))
+    in_sock(negative, "Value_001").default_value = -1
+    checks = []
+    for i, (operation, test, limit) in enumerate((
+        ("MINIMUM", "LESS_EQUAL", margin),
+        ("MAXIMUM", "GREATER_EQUAL", out_sock(negative, "Value")),
+    )):
+        extreme = node("ShaderNodeMath", f"g{i}", "Ближайший конец ребра", 320, -220 - i * 240,
+                       operation=operation)
+        for dist, socket in zip(distances, ("Value", "Value_001")):
+            link(tree, dist, "Value", extreme, socket)
+        check = node("FunctionNodeCompare", f"h{i}", "В пределах запаса", 530, -220 - i * 240,
+                     data_type="FLOAT", operation=test)
+        link(tree, extreme, "Value", check, "A")
+        tree.links.new(limit, in_sock(check, "B"))
+        checks.append(check)
+    cross = node("FunctionNodeBooleanMath", "i", "Ребро пересекает зону", 760, -220, operation="AND")
+    for check, socket in zip(checks, ("Boolean", "Boolean_001")):
+        link(tree, check, "Result", cross, socket)
+    count = node("GeometryNodeAttributeStatistic", "j", "Число рёбер в зоне реза", 1000, -180,
+                 domain="EDGE")
+    link(tree, separate, "Selection", count, "Geometry")
+    link(tree, cross, "Boolean", count, "Attribute")
+    ok = node("FunctionNodeCompare", "k", "Закладные вне разреза", 1220, -180,
+              data_type="FLOAT", operation="EQUAL")
+    in_sock(ok, "B").default_value = 0
+    link(tree, count, "Sum", ok, "A")
+    return ok
+
+
 def build_print(cut_tree):
     tree = new_group(PRINT_NAME)
     add_input(tree, "Перед", "NodeSocketGeometry")
@@ -212,6 +284,14 @@ def build_print(cut_tree):
     add_input(tree, "Наклон_шва_град", "NodeSocketFloat", default=12.0, min_value=0.0, max_value=25.0,
               description="Наклон плоскости разреза от горизонтали - делает стык менее заметным "
                            "и увеличивает площадь склейки.")
+    for name, kind, value, low, high in PRINT_INPUTS:
+        description = ("Минимальное расстояние от полной закладной до разреза"
+                       if name == "Запас_до_закладных_мм"
+                       else "Параметр пересборки торцевых соединений через build_print_pipeline")
+        add_input(tree, name, "NodeSocket" + kind, default=value, min_value=low, max_value=high,
+                  description=description)
+    add_output(tree, "Точка_на_плоскости", "NodeSocketVector")
+    add_output(tree, "Нормаль_плоскости", "NodeSocketVector")
     add_output(tree, "VIS_Вместе", "NodeSocketGeometry")
     add_output(tree, "Перед_Низ", "NodeSocketGeometry")
     add_output(tree, "Перед_Верх", "NodeSocketGeometry", "Пусто, если сегмент не нужен (накладка помещается целиком).")
@@ -311,6 +391,19 @@ def build_print(cut_tree):
     tree.links.new(n11.outputs["Vector"], cutB.inputs["Точка_на_плоскости"])
     tree.links.new(n14.outputs["Vector"], cutB.inputs["Нормаль_плоскости"])
 
+    guarded = [protect_inserts(tree, GI(name), n11.outputs["Vector"], n14.outputs["Vector"],
+                               GI("Запас_до_закладных_мм"), side, -1050 - 950 * i)
+               for i, (name, side) in enumerate((("Перед", "F"), ("Зад", "B")))]
+    clear = add_node(tree, "FunctionNodeBooleanMath", "V5.8", "Обе половины готовы к разрезу",
+                     1410, -900, operation="AND")
+    for safe, socket in zip(guarded, ("Boolean", "Boolean_001")):
+        link(tree, safe, "Result", clear, socket)
+    require = add_node(tree, "GeometryNodeSwitch", "V5.9", "Защита при активном разрезе",
+                       1620, -900, input_type="BOOLEAN")
+    in_sock(require, "False").default_value = True
+    link(tree, n09, "Result", require, "Switch")
+    link(tree, clear, "Boolean", require, "True")
+
     frame3 = make_frame(
         tree, "3. РАЗРЕЗ ПЕРЕД И ЗАД (Group: NK.5a_Разрез_с_крышкой - плоский срез, без "
         "паза/шипа - см. правки 220926)", [cutF, cutB])
@@ -347,9 +440,16 @@ def build_print(cut_tree):
     # ------------------------------------------------------------------
     # 5. ИТОГ: VIS + проверки + отчёт
     # ------------------------------------------------------------------
-    vjoin = add_node(tree, "GeometryNodeJoinGeometry", "5.21", "VIS_Вместе", 1500, 150)
-    for src in (swFL, swFH, swBL, swBH):
-        tree.links.new(out_sock(src, "Output_006"), vjoin.inputs["Geometry"])
+    vjoin = add_node(tree, "GeometryNodeJoinGeometry", "5.21", "VIS_Вместе", 1910, 150)
+    final = []
+    for i, src in enumerate((swFL, swFH, swBL, swBH)):
+        publish = add_node(tree, "GeometryNodeSwitch", f"5.21.{i}", "Результат безопасного разреза",
+                           1690, 640 - 210 * i, input_type="GEOMETRY")
+        link(tree, require, "Output", publish, "Switch")
+        link(tree, src, "Output_006", publish, "True_006")
+        output = out_sock(publish, "Output_006")
+        tree.links.new(output, vjoin.inputs["Geometry"])
+        final.append(output)
 
     def watertight_check(num, label, x, y, geo_socket):
         en = add_node(tree, "GeometryNodeInputMeshEdgeNeighbors", num + "a",
@@ -399,13 +499,23 @@ def build_print(cut_tree):
     tree.links.new(rep1.outputs["String"], rep_join.inputs["Strings"])
 
     tree.links.new(vjoin.outputs["Geometry"], gout.inputs["VIS_Вместе"])
-    tree.links.new(out_sock(swFL, "Output_006"), gout.inputs["Перед_Низ"])
-    tree.links.new(out_sock(swFH, "Output_006"), gout.inputs["Перед_Верх"])
-    tree.links.new(out_sock(swBL, "Output_006"), gout.inputs["Зад_Низ"])
-    tree.links.new(out_sock(swBH, "Output_006"), gout.inputs["Зад_Верх"])
+    for output, name in zip(final, ("Перед_Низ", "Перед_Верх", "Зад_Низ", "Зад_Верх")):
+        tree.links.new(output, gout.inputs[name])
+    tree.links.new(n11.outputs["Vector"], gout.inputs["Точка_на_плоскости"])
+    tree.links.new(n14.outputs["Vector"], gout.inputs["Нормаль_плоскости"])
     tree.links.new(n08.outputs["Integer"], gout.inputs["Число_сегментов"])
-    tree.links.new(a3.outputs["Boolean"], gout.inputs["Провер_ВСЕ_OK"])
-    tree.links.new(rep_join.outputs["String"], gout.inputs["Провер_Отчёт"])
+    verdict = add_node(tree, "FunctionNodeBooleanMath", "V5.10", "Замкнутость и защита закладных",
+                       3150, 500, operation="AND")
+    link(tree, a3, "Boolean", verdict, "Boolean")
+    link(tree, require, "Output", verdict, "Boolean_001")
+    tree.links.new(verdict.outputs["Boolean"], gout.inputs["Провер_ВСЕ_OK"])
+    report = add_node(tree, "GeometryNodeSwitch", "V5.11", "Отчёт разреза", 3150, 170,
+                      input_type="STRING")
+    in_sock(report, "False").default_value = "Закладная в зоне разреза: пересоберите через build_print_pipeline"
+    link(tree, require, "Output", report, "Switch")
+    link(tree, rep_join, "String", report, "True")
+    tree.links.new(out_sock(report, "Output"), gout.inputs["Провер_Отчёт"])
+    gout.location.x = 3440
 
     return tree
 
@@ -415,6 +525,409 @@ def build_all_groups():
     cut_tree = build_cut(cap_tree)
     print_tree = build_print(cut_tree)
     return print_tree
+
+
+
+@dataclass(frozen=True)
+class JointDimensions:
+    pad: tuple
+    lap_depth: float
+    lap_width: float
+    pin_diameter: float
+    pin_length: float
+    bore_depth: float
+    pin_clearance: float
+
+    @classmethod
+    def from_node(cls, node):
+        values = [node.inputs[name].default_value for name, *_ in PRINT_INPUTS[2:]]
+        joint = cls(tuple(values[:3]), *values[3:])
+        if (joint.bore_depth <= joint.pin_length or joint.bore_depth >= joint.pad[1]
+                or joint.pin_diameter + joint.pin_clearance >= joint.pad[2]):
+            raise ValueError("Штифт, гнездо и площадка торцевого соединения несовместимы")
+        return joint
+
+
+@dataclass
+class PrintResult:
+    halves: list
+    segments: dict
+    point: object
+    normal: object
+    margin: float
+    relocations: list
+
+
+def evaluate_output(host, master, geometry, fields=()):
+    """Read an evaluated output and optional constant fields as a temporary mesh."""
+    output = next(n for n in master.nodes if n.bl_idname == "NodeGroupOutput")
+    original = output.inputs["Geometry"].links[0].from_socket
+    temporary = []
+    try:
+        for name, field, kind in fields:
+            store = master.nodes.new("GeometryNodeStoreNamedAttribute")
+            temporary.append(store)
+            store.data_type = kind
+            store.domain = "POINT"
+            store.inputs["Name"].default_value = name
+            master.links.new(geometry, store.inputs["Geometry"])
+            master.links.new(field, in_sock(store, "Value"))
+            geometry = store.outputs["Geometry"]
+        master.links.new(geometry, output.inputs["Geometry"])
+        bpy.context.view_layer.update()
+        evaluated = host.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        return bpy.data.meshes.new_from_object(evaluated)
+    finally:
+        master.links.new(original, output.inputs["Geometry"])
+        for store in temporary:
+            master.nodes.remove(store)
+
+
+def read_plane(host, master, body, node):
+    fields = (("nk5_plane", node.outputs["Точка_на_плоскости"], "FLOAT_VECTOR"),
+              ("nk5_normal", node.outputs["Нормаль_плоскости"], "FLOAT_VECTOR"),
+              ("nk5_count", node.outputs["Число_сегментов"], "INT"))
+    mesh = evaluate_output(host, master, body, fields)
+    try:
+        if not mesh.vertices:
+            raise ValueError("Группа 3 вернула пустую оболочку")
+        return (mesh.attributes["nk5_plane"].data[0].vector.copy(),
+                mesh.attributes["nk5_normal"].data[0].vector.copy(),
+                mesh.attributes["nk5_count"].data[0].value)
+    finally:
+        bpy.data.meshes.remove(mesh)
+
+
+def relocate_mounts(baselines, point, normal, margin, segment_count):
+    """Plan positions against the actual cut without opening either shell."""
+    import build_group4_inserts as inserts
+
+    regular = [inserts.standard_entries(side) for side in range(2)]
+    longitudinal = inserts.lengthwise_ports(baselines)
+    relocations = []
+    if segment_count == 1:
+        return regular, longitudinal, relocations
+    coords = [[v.co.copy() for v in mesh.vertices] for mesh in baselines]
+    trees = [inserts.mesh_bvh(mesh) for mesh in baselines]
+    occupied = [set(), set()]
+    placed = []
+    height = max(v.z for v in coords[0]) - min(v.z for v in coords[0])
+
+    def measure(recipes):
+        bounds = []
+        for side, (factor, phi, kind) in recipes:
+            mount = inserts.mount_geometry(baselines[side], trees[side], coords[side],
+                                          factor, phi, kind, None)
+            position, rotation, vertices, perimeter = mount[1], mount[4], mount[5], mount[9]
+            world = [position + rotation @ p for p in vertices]
+            signed = [(p - point).dot(normal) for p in world]
+            surface = BVHTree.FromPolygons(world, mount[6])
+            bounds.append((min(signed), max(signed), (position - point).dot(normal),
+                           set(perimeter), surface))
+        return bounds
+
+    def choose_side(bounds):
+        if all(info[0] >= margin for info in bounds):
+            return 1
+        if all(info[1] <= -margin for info in bounds):
+            return -1
+        return 0
+
+    def candidates_fit(recipes, bounds):
+        surfaces = []
+        for (side, _), info in zip(recipes, bounds):
+            surface = info[4]
+            if (occupied[side] & info[3] or surface.overlap(trees[1 - side])
+                    or any(surface.overlap(other) for other in (*placed, *surfaces))):
+                return False
+            surfaces.append(surface)
+        return True
+
+    def resolve(nominal, make_recipes):
+        recipes = make_recipes(nominal)
+        bounds = measure(recipes)
+        segment = choose_side(bounds)
+        if not segment:
+            original = recipes
+            preferred = 1 if sum(info[2] for info in bounds) >= 0 else -1
+            for sign in (preferred, -preferred):
+                for step in range(1, 81):
+                    target = nominal + sign * step * 0.5 / height
+                    if not 0.04 < target < 0.96:
+                        break
+                    try:
+                        trial = make_recipes(target)
+                        trial_bounds = measure(trial)
+                    except ValueError:
+                        continue
+                    if choose_side(trial_bounds) == sign and candidates_fit(trial, trial_bounds):
+                        recipes, bounds = trial, trial_bounds
+                        for (side, (_, phi, kind)), (_, (new_factor, _, _)) in zip(original, trial):
+                            feature = kind if isinstance(kind, int) else kind[0]
+                            relocations.append((side, feature, phi, nominal, new_factor, sign))
+                        segment = sign
+                        break
+                if segment:
+                    break
+            if not segment:
+                raise ValueError(f"Нет места для переноса закладной Factor={nominal:.3f}")
+        if any(occupied[side] & info[3] for (side, _), info in zip(recipes, bounds)):
+            raise ValueError(f"Пересечение посадочных контуров при Factor={nominal:.3f}")
+        for (side, _), info in zip(recipes, bounds):
+            occupied[side].update(info[3])
+            placed.append(info[4])
+        return recipes
+
+    for side, entries in enumerate(regular):
+        for i, (factor, phi, kind) in enumerate(entries):
+            picked = resolve(factor, lambda value: [(side, (value, phi, kind))])
+            entries[i] = picked[0][1]
+    for i, factor in enumerate((0.25, 0.5, 0.75)):
+        def pair(value):
+            return [(side, recipes[0]) for side, recipes in enumerate(
+                inserts.lengthwise_ports(baselines, (value,))
+            )]
+
+        for side, recipe in resolve(factor, pair):
+            longitudinal[side][i] = recipe
+    return regular, longitudinal, relocations
+
+
+def build_print_pipeline(shell, sources, materials, parameters=None):
+    """Build 1→2→3→4→5, relocating complete welded mounts before cutting.
+
+    The node group cuts prepared halves. Python regenerates the curved ports
+    upstream for a new plane and welds the transverse joints after capping.
+    """
+    import build_group4_inserts as inserts
+
+    host, _, master, g1, _, g3 = shell
+    master.use_fake_user = True
+    baselines = [inserts.grouped_surface(shell, name) for name in inserts.SHELLS]
+    for mesh in baselines:
+        inserts.recalculate_normals(mesh)
+    group = master.nodes.new("GeometryNodeGroup")
+    group.node_tree = build_all_groups()
+    group.location = (500, -480)
+    for name in ("Точка_A", "Точка_B"):
+        master.links.new(g1.outputs[name], group.inputs[name])
+    for name, value in (parameters or {}).items():
+        group.inputs[name].default_value = value
+
+    point, normal, count = read_plane(host, master, g3.outputs["Перед"], group)
+    margin = group.inputs["Запас_до_закладных_мм"].default_value
+    regular, longitudinal, relocations = relocate_mounts(baselines, point, normal, margin, count)
+
+    anchors, halves, templates = [], [], []
+    for side, (name, mesh) in enumerate(zip(inserts.SHELLS, baselines)):
+        obj, template = inserts.prepare_half(mesh, name, side, anchors, sources, materials,
+                                             longitudinal[side], entries=regular[side])
+        halves.append(obj)
+        templates.append(template)
+    attachments = inserts.point_mesh("Точки_крепления", anchors, sources)
+    group4 = inserts.build_inserts(templates)
+    originals = inserts.copy_inputs(halves, sources)
+    input_nodes = []
+    for side, (name, obj) in enumerate(zip(inserts.SHELLS, halves)):
+        inserts.bake(obj, originals[1 - side], side, group4, attachments)
+        info = master.nodes.new("GeometryNodeObjectInfo")
+        info.inputs["Object"].default_value = obj
+        input_nodes.append(info)
+        master.links.new(info.outputs["Geometry"], group.inputs[name])
+    if count == 1:
+        enforce_print_volume(group, halves)
+        return PrintResult(halves, {obj.name + "_Низ": obj for obj in halves},
+                           point, normal, margin, relocations)
+
+    # Cut the closed stock before putting the inserts on their final
+    # segments. The cut transfers the marked port faces, not a resampled
+    # version of the bore, fillet, pin or their curved transitions.
+    try:
+        for reader, stock in zip(input_nodes, originals):
+            reader.inputs["Object"].default_value = stock
+        stock_segments = cut_stock(host, master, group, inserts.SHELLS)
+    finally:
+        for reader, half in zip(input_nodes, halves):
+            reader.inputs["Object"].default_value = half
+
+    segments = {}
+    use_joints = group.inputs["Соединения_торцов"].default_value
+    joint = JointDimensions.from_node(group) if use_joints else None
+    for side, (name, angles) in enumerate(zip(inserts.SHELLS, (((90, 90),), ((180, 180), (270, 270))))):
+        keys = [name + "_" + end for end in ("Низ", "Верх")]
+        meshes = [stock_segments[key] for key in keys]
+        if use_joints:
+            # Locate the paired ports on the bare cut wall. Weld the
+            # original inserts first so existing ports remain occupied.
+            joint_ports = [inserts.cut_ports(meshes[1], point, normal, angles, upper=bool(end))
+                           for end in range(2)]
+        mounted = weld_cut_mounts(meshes, keys, halves[side], attachments,
+                                  sources, point, normal, margin)
+        if use_joints:
+            anchors, candidates, local_templates = [], [], []
+            for end, (key, previous) in enumerate(zip(keys, mounted)):
+                mesh = previous.data
+                bpy.data.objects.remove(previous, do_unlink=True)
+                candidate, template = inserts.prepare_half(mesh, key, end, anchors, sources,
+                                                          materials, joint_ports[end], cut=True,
+                                                          joint=joint)
+                candidates.append(candidate)
+                local_templates.append(template)
+            fasteners = inserts.build_inserts(local_templates, "NK.4_Торцы_" + name)
+            points = inserts.point_mesh("Точки_крепления_" + name, anchors, sources)
+            capped_inputs = inserts.copy_inputs(candidates, sources)
+            for end, obj in enumerate(candidates):
+                inserts.bake(obj, capped_inputs[1 - end], end, fasteners, points)
+        else:
+            candidates = mounted
+        for key, obj in zip(keys, candidates):
+            obj["nk4_segment"] = key
+            segments[key] = obj
+
+    enforce_print_volume(group, segments.values())
+    return PrintResult(halves, segments, point, normal, margin, relocations)
+
+
+def cut_stock(host, master, group, sides):
+    from build_group4_inserts import recalculate_normals, stats
+
+    meshes = {}
+    for name in sides:
+        for end in ("Низ", "Верх"):
+            key = name + "_" + end
+            geometry = group.outputs[key]
+            mesh = evaluate_output(host, master, geometry,
+                                   (("nk5_ok", group.outputs["Провер_ВСЕ_OK"], "BOOLEAN"),))
+            bad, _ = stats(mesh)
+            if not mesh.vertices or bad or not mesh.attributes["nk5_ok"].data[0].value:
+                raise RuntimeError(f"{key}: небезопасный разрез, незамкнутые рёбра={bad}")
+            recalculate_normals(mesh)
+            meshes[key] = mesh
+    return meshes
+
+
+def weld_cut_mounts(meshes, keys, half, anchors, sources, point, normal, margin):
+    import build_group4_inserts as inserts
+
+    source = half.data
+    marks = source.attributes[inserts.ATTACHMENT].data
+    seam = source.attributes[inserts.SEAM].data
+    perimeters, vertices = {}, {}
+    for polygon in source.polygons:
+        i = marks[polygon.index].value
+        if i:
+            vertices.setdefault(i, set()).update(polygon.vertices)
+    distances = {}
+    for i, indices in vertices.items():
+        distances[i] = [(source.vertices[v].co - point).dot(normal) for v in indices]
+        perimeters[i] = [source.vertices[v].co.copy() for v in indices if seam[v].value]
+
+    keep = [set(), set()]
+    for i, signed in distances.items():
+        if min(signed) >= margin - 0.001:
+            keep[1].add(i)
+        elif max(signed) <= -margin + 0.001:
+            keep[0].add(i)
+        else:
+            raise RuntimeError(f"Закладная {i} пересекает плоскость реза")
+
+    objects, profiles = [], []
+    for end, (key, stock) in enumerate(zip(keys, meshes)):
+        mark_cut_ports(stock, {i: perimeters[i] for i in keep[end]})
+        profile = retain_mount_surfaces(source, keep[end], "Профили сегмента — " + key, sources)
+        profiles.append(profile)
+        obj = bpy.data.objects.new(key, stock)
+        bpy.context.collection.objects.link(obj)
+        objects.append(obj)
+
+    group = inserts.build_inserts(profiles, "NK.4_Закладные_сегментов_" + keys[0], world_space=True)
+    # Give the saved welding nodes their own immutable stock objects.
+    stock_inputs = []
+    for obj in objects:
+        original = bpy.data.objects.new("До закладных — " + obj.name, obj.data.copy())
+        sources.objects.link(original)
+        stock_inputs.append(original)
+    for end, obj in enumerate(objects):
+        if keep[end]:
+            inserts.bake(obj, stock_inputs[1 - end], end, group, anchors)
+    return objects
+
+
+def retain_mount_surfaces(mesh, keep, name, collection):
+    import build_group4_inserts as inserts
+
+    attachments = mesh.attributes[inserts.ATTACHMENT].data
+    features = mesh.attributes[inserts.PART].data
+    weld = mesh.attributes[inserts.SEAM].data
+    vertices, faces, seams, part_ids, attach_ids, materials = [], [], [], [], [], []
+    indices = {}
+    for polygon in mesh.polygons:
+        i = attachments[polygon.index].value
+        if i not in keep:
+            continue
+        face = []
+        for v in polygon.vertices:
+            key = (i, v)
+            if key not in indices:
+                indices[key] = len(vertices)
+                vertices.append(mesh.vertices[v].co.copy())
+                seams.append(weld[v].value)
+            face.append(indices[key])
+        faces.append(face)
+        part_ids.append(features[polygon.index].value)
+        attach_ids.append(i)
+        materials.append(polygon.material_index)
+
+    obj = inserts.mesh_object(name, vertices, faces, collection)
+    for material in mesh.materials:
+        obj.data.materials.append(material)
+    for polygon, index in zip(obj.data.polygons, materials):
+        polygon.material_index = index
+    for attr, kind, domain, values in (
+        (inserts.SEAM, "BOOLEAN", "POINT", seams),
+        (inserts.PART, "INT", "FACE", part_ids),
+        (inserts.ATTACHMENT, "INT", "FACE", attach_ids),
+    ):
+        inserts.attribute(obj.data, attr, kind, domain, values)
+    return obj
+
+
+def mark_cut_ports(mesh, perimeters):
+    from build_group4_inserts import REMOVE, SEAM, attribute
+
+    tree = KDTree(len(mesh.vertices))
+    for vertex in mesh.vertices:
+        tree.insert(vertex.co, vertex.index)
+    tree.balance()
+    remove = [False] * len(mesh.polygons)
+    weld = [False] * len(mesh.vertices)
+    for index, loop in perimeters.items():
+        matches = [tree.find(p) for p in loop]
+        boundary = {i for _, i, _ in matches}
+        if len(boundary) != len(loop) or any(distance > 0.003 for _, _, distance in matches):
+            raise RuntimeError(f"Контур закладной {index} изменился при разрезе")
+        faces = [face for face in mesh.polygons if set(face.vertices) <= boundary]
+        if not faces or set().union(*(set(face.vertices) for face in faces)) != boundary:
+            raise RuntimeError(f"Грани порта закладной {index} изменились при разрезе")
+        for face in faces:
+            remove[face.index] = True
+        for (_, vertex, _), position in zip(matches, loop):
+            weld[vertex] = True
+            mesh.vertices[vertex].co = position
+    attribute(mesh, REMOVE, "BOOLEAN", "FACE", remove)
+    attribute(mesh, SEAM, "BOOLEAN", "POINT", weld)
+    mesh.update()
+
+
+def enforce_print_volume(group, objects):
+    """Reject segments that exceed the configured print volume."""
+    limits = [group.inputs[f"Печать_{axis}_мм"].default_value for axis in "XYZ"]
+    for obj in objects:
+        for axis, limit in enumerate(limits):
+            values = [v.co[axis] for v in obj.data.vertices]
+            span = max(values) - min(values)
+            if span > limit + 0.01:
+                raise ValueError(f"{obj.name}: {span:.2f} мм по {'XYZ'[axis]}, доступно {limit:.2f} мм")
 
 
 if __name__ == "__main__":
