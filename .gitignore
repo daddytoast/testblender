@@ -1,0 +1,12 @@
+# Временные файлы Python и кеши инструментов
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+
+# Резервные копии Blender и кеши симуляций
+*.blend[0-9]*
+*.blend@
+blendcache_*/
