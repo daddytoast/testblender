@@ -1,0 +1,31 @@
+{
+  "normal_plane": [
+    0.0,
+    0.0,
+    0
+  ],
+  "radial": [
+    0.0,
+    0.0,
+    0
+  ],
+  "solid_simple": [
+    0.0,
+    0.0,
+    0
+  ],
+  "solid_complex": [
+    0.0,
+    0.0,
+    0
+  ],
+  "normal_raw": [
+    0.0,
+    0.0,
+    0
+  ],
+  "neighbor_normals_degrees_median_max": [
+    0.22544838639908898,
+    1.0071549471949202
+  ]
+}
