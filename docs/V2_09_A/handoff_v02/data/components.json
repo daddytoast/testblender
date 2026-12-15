@@ -1,0 +1,1396 @@
+{
+  "schema_version": "0.2-proposal",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "status_codes": {
+    "M": "физический замер/сообщённое измерение",
+    "K": "каталог",
+    "P": "оценка по фото",
+    "E": "экспериментальная гипотеза",
+    "R": "расчёт из исходных данных",
+    "?": "неизвестно"
+  },
+  "source_priority": "Последние карточки; исходные редакции в history. Все измерения пользователя, погрешность неизвестна. Не считать M проверенной моделью. T01-002: запись H=33/500 сохранена без выбора базы длины.",
+  "components": [
+    {
+      "id": "V01-001",
+      "name": "B-01",
+      "source": "cards/V01-001_B-01.md",
+      "photos": [
+        "photos/1000026272.jpg",
+        "photos/1000026273.webp",
+        "photos/1000026274.webp",
+        "photos/1000026275.webp"
+      ],
+      "local_base": "z=0 торец трубки; +z к приёмнику",
+      "fields": {
+        "H": {
+          "value": 50,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "D1": {
+          "value": 40,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "D2": {
+          "value": 46,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "D3": {
+          "value": 36,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "D4": {
+          "value": 38,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "h1": {
+          "value": 18,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "h2": {
+          "value": 20,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "h3": {
+          "value": 28,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "h4": {
+          "value": 38,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "W": {
+          "value": 46,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "B": {
+          "value": 23,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "He": {
+          "value": 12,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "e": {
+          "value": 0,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "S": {
+          "value": 27,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "D0": {
+          "value": 30.5,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "Lt": {
+          "value": 33,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "D_z20": {
+          "value": 36,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "D_z24": {
+          "value": 36,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "D_z28": {
+          "value": 36,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "band_length": {
+          "value": 8,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        },
+        "band_slit_overlap": {
+          "value": 7,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/V01-001_B-01.md",
+          "uncertainty_mm": null
+        }
+      },
+      "unknowns": [
+        "профиль между сечениями",
+        "выступ винтов",
+        "рамки сопряжений",
+        "разрешение крепления"
+      ],
+      "notes": [
+        "Разрез до z=27; не предлагать поясок автоматически. W относится к уху. e — начало уха, не вылет."
+      ],
+      "geometry_status": "unvalidated_approximation",
+      "attachment_permission": "unknown",
+      "physical_compatibility": "unknown"
+    },
+    {
+      "id": "D01-001",
+      "name": "Длинный двойной адаптер",
+      "source": "cards/D01-001_long_v02.md",
+      "photos": [
+        "photos/1000026276.webp",
+        "photos/1000026277.webp"
+      ],
+      "local_base": "z=0 торец A; +z к B",
+      "fields": {
+        "H": {
+          "value": 60,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "D1": {
+          "value": 38,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "D2": {
+          "value": 44,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "D3": {
+          "value": 33,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "D4": {
+          "value": 44,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "D5": {
+          "value": 38,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "h1": {
+          "value": 12,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "h2": {
+          "value": 20,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "h3": {
+          "value": 40,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "h4": {
+          "value": 48,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "z_min": {
+          "value": null,
+          "unit": "mm",
+          "status": "?",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "sA": {
+          "value": 5,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "sB": {
+          "value": 5,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "p": {
+          "value": 8,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "D_z30": {
+          "value": 33,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "band_length": {
+          "value": 20,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "row_B_z": {
+          "value": 55,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null
+        },
+        "row_phase": {
+          "value": 0,
+          "unit": "deg",
+          "status": "M",
+          "source": "cards/D01-001_long_v02.md",
+          "uncertainty_mm": null,
+          "note": "Взаимный азимут рядов"
+        }
+      },
+      "unknowns": [
+        "точные торцы A/B",
+        "монтажные базы",
+        "выступы и форма каждого винта",
+        "непрерывный профиль"
+      ],
+      "notes": [
+        "Геометрический кандидат Ø33 z20–40, разрешение неизвестно."
+      ],
+      "geometry_status": "unvalidated_approximation",
+      "attachment_permission": "unknown",
+      "physical_compatibility": "unknown"
+    },
+    {
+      "id": "D01-002",
+      "name": "Короткий двойной адаптер",
+      "source": "cards/D01-002_short_v03.md",
+      "photos": [
+        "photos/1000026276.webp",
+        "photos/1000026277.webp"
+      ],
+      "local_base": "z=0 торец A; +z к B",
+      "fields": {
+        "H": {
+          "value": 35,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "D1": {
+          "value": 38,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "D2": {
+          "value": 44,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "D3": {
+          "value": 36,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "D4": {
+          "value": 44,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "D5": {
+          "value": 38,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "h1": {
+          "value": 9,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "h2": {
+          "value": null,
+          "unit": "mm",
+          "status": "?",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "h3": {
+          "value": null,
+          "unit": "mm",
+          "status": "?",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "h4": {
+          "value": 26,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "z_min": {
+          "value": 18,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "sA": {
+          "value": 5,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "sB": {
+          "value": 5,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "p": {
+          "value": 8,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "D_z15": {
+          "value": 33,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "D_z18": {
+          "value": 36,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "D_z20": {
+          "value": 33,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "min_measured_D": {
+          "value": 33,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "row_B_z": {
+          "value": 30,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null
+        },
+        "row_phase": {
+          "value": 0,
+          "unit": "deg",
+          "status": "M",
+          "source": "cards/D01-002_short_v03.md",
+          "uncertainty_mm": null,
+          "note": "Взаимный азимут рядов"
+        }
+      },
+      "unknowns": [
+        "истинный минимум и границы канавки",
+        "монтажные базы",
+        "контур и выступы винтов"
+      ],
+      "notes": [
+        "D3 и z_min исторические обозначения; 36 на z18 не минимум. Не восстанавливать искусственный бугор."
+      ],
+      "geometry_status": "unvalidated_approximation",
+      "attachment_permission": "unknown",
+      "physical_compatibility": "unknown"
+    },
+    {
+      "id": "G01-001",
+      "name": "РСУ-010",
+      "source": "cards/G01_RSU_010_008_v02.md",
+      "photos": [
+        "photos/1000026281.webp",
+        "photos/1000026282.webp",
+        "photos/1000026283.webp",
+        "photos/1000026284.webp"
+      ],
+      "local_base": "z=0 свободный торец резьбы; +z к пирамидке",
+      "fields": {
+        "H": {
+          "value": 32,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Dc": {
+          "value": 40,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Hc": {
+          "value": 10,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Dt": {
+          "value": 36,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Ht": {
+          "value": 8,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Dp": {
+          "value": 20,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Hp": {
+          "value": 13,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Dn": {
+          "value": 20,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Zp": {
+          "value": 20,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "H_minus_Zp": {
+          "value": 12,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "chain_sum": {
+          "value": 31,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        }
+      },
+      "unknowns": [
+        "базы и переходы",
+        "расхождения цепочек"
+      ],
+      "notes": [
+        "Dn уточнён с 2 до 20. H−Zp=12, Hp=13; исходные сохранить."
+      ],
+      "geometry_status": "unvalidated_approximation",
+      "attachment_permission": "unknown",
+      "physical_compatibility": "unknown"
+    },
+    {
+      "id": "G01-002",
+      "name": "РСУ-008",
+      "source": "cards/G01_RSU_010_008_v02.md",
+      "photos": [
+        "photos/1000026281.webp",
+        "photos/1000026282.webp",
+        "photos/1000026283.webp",
+        "photos/1000026284.webp"
+      ],
+      "local_base": "z=0 свободный торец резьбы; +z к приёмнику",
+      "fields": {
+        "H": {
+          "value": 23,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Dc": {
+          "value": 40,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Hc": {
+          "value": 15,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Dt": {
+          "value": 36,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "Ht": {
+          "value": 8,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "De": {
+          "value": 35,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "S": {
+          "value": 15,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "p": {
+          "value": 8,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "screw_center_from_thread_end": {
+          "value": 7,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null
+        },
+        "N": {
+          "value": 4,
+          "unit": "count",
+          "status": "M",
+          "source": "cards/G01_RSU_010_008_v02.md",
+          "uncertainty_mm": null,
+          "note": "Количество винтов"
+        }
+      },
+      "unknowns": [
+        "профиль винтов",
+        "базы сопряжения"
+      ],
+      "notes": [],
+      "geometry_status": "unvalidated_approximation",
+      "attachment_permission": "unknown",
+      "physical_compatibility": "unknown"
+    },
+    {
+      "id": "L01-001",
+      "name": "Ottobock 6A20=10",
+      "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+      "photos": [
+        "photos/1000026459.webp",
+        "photos/1000026460.webp",
+        "photos/1000026461.webp",
+        "photos/1000026462.webp",
+        "photos/1000026463.webp"
+      ],
+      "local_base": "z=0 торец резьбы; +z к пирамидке",
+      "fields": {
+        "H": {
+          "value": 56,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Dc_base": {
+          "value": 40,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Dc_total": {
+          "value": 44,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Dm_base": {
+          "value": 30,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Dm_total": {
+          "value": 40,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Hc": {
+          "value": 35,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Dt": {
+          "value": 36,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Ht": {
+          "value": 10,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Dp": {
+          "value": 20,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Hp": {
+          "value": 11,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "L_free": {
+          "value": 42,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "L_pressed": {
+          "value": 37,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Lb": {
+          "value": 20,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Db": {
+          "value": 15,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Ds": {
+          "value": 20,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "Zb": {
+          "value": 25,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "E": {
+          "value": 10,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "W_total": {
+          "value": 85,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "T": {
+          "value": 5,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        },
+        "button_z_from_body": {
+          "value": 15,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/L01-001_Ottobock_6A20-10_v01.md",
+          "uncertainty_mm": null
+        }
+      },
+      "unknowns": [
+        "знак и направление E",
+        "точные контуры и базы",
+        "зона доступа пальцем"
+      ],
+      "notes": [
+        "W_total независимо от Dc_total+L_free. 43 мм — ранее сообщённая каталожная монтажная высота, не использовать как базу без проверки."
+      ],
+      "geometry_status": "unvalidated_approximation",
+      "attachment_permission": "excluded_by_default",
+      "physical_compatibility": "unknown"
+    },
+    {
+      "id": "P01-001",
+      "name": "Антарес, маркировка 24-1671",
+      "source": "cards/P01-001_Antares_v01.md",
+      "photos": [
+        "photos/1000026464.webp",
+        "photos/1000026465.jpg",
+        "photos/1000026466.webp"
+      ],
+      "local_base": "u=0 посадочная плоскость; +u наружу",
+      "fields": {
+        "H": {
+          "value": 20,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/P01-001_Antares_v01.md",
+          "uncertainty_mm": null
+        },
+        "D1": {
+          "value": 25,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/P01-001_Antares_v01.md",
+          "uncertainty_mm": null
+        },
+        "D2": {
+          "value": 25,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/P01-001_Antares_v01.md",
+          "uncertainty_mm": null
+        },
+        "H1": {
+          "value": 8,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/P01-001_Antares_v01.md",
+          "uncertainty_mm": null
+        },
+        "H2": {
+          "value": 5,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/P01-001_Antares_v01.md",
+          "uncertainty_mm": null
+        },
+        "Dt": {
+          "value": 10,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/P01-001_Antares_v01.md",
+          "uncertainty_mm": null
+        },
+        "Ht": {
+          "value": 7,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/P01-001_Antares_v01.md",
+          "uncertainty_mm": null
+        },
+        "He": {
+          "value": 13,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/P01-001_Antares_v01.md",
+          "uncertainty_mm": null
+        },
+        "Db": {
+          "value": 15,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/P01-001_Antares_v01.md",
+          "uncertainty_mm": null
+        },
+        "T": {
+          "value": 2,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/P01-001_Antares_v01.md",
+          "uncertainty_mm": null
+        }
+      },
+      "unknowns": [
+        "точный артикул",
+        "положение диска",
+        "поза на гильзе",
+        "воздухообмен и доступ",
+        "фактическое выступание"
+      ],
+      "notes": [
+        "Независимый функциональный элемент, не звено цепи. Сброс нажатием на диск."
+      ],
+      "geometry_status": "unvalidated_approximation",
+      "attachment_permission": "excluded_by_default",
+      "physical_compatibility": "unknown"
+    },
+    {
+      "id": "R01-001",
+      "name": "TP1533, торсионный с осевой амортизацией",
+      "source": "cards/R01-001_TP1533_v01.md",
+      "photos": [
+        "photos/1000026467.jpg",
+        "photos/1000026468.jpg",
+        "photos/1000026469.jpg",
+        "photos/1000026470.webp"
+      ],
+      "local_base": "z=0 торец приёмника; +z к трубке/гильзе",
+      "fields": {
+        "H": {
+          "value": 113,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "D1": {
+          "value": 40,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "D2": {
+          "value": 28,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "D3": {
+          "value": 45,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "D4": {
+          "value": 50,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "D5": {
+          "value": 35,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "D6": {
+          "value": 38,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "h1": {
+          "value": 20,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "h2": {
+          "value": 25,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "h3": {
+          "value": 45,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "h4": {
+          "value": 70,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "h5": {
+          "value": 85,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "h6": {
+          "value": 95,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "D0": {
+          "value": 30,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "Lt": {
+          "value": 33,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "Dr": {
+          "value": 27,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "W": {
+          "value": 46,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "B": {
+          "value": 18,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "He": {
+          "value": 18,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "p": {
+          "value": 8,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "neck_visible": {
+          "value": 5,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "black_sleeve_length": {
+          "value": 25,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        },
+        "tube_stop_z": {
+          "value": 80,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/R01-001_TP1533_v01.md",
+          "uncertainty_mm": null
+        }
+      },
+      "unknowns": [
+        "пределы вращения и сжатия",
+        "кинематика и деформация манжеты",
+        "установочные базы",
+        "производитель/артикул"
+      ],
+      "notes": [
+        "D1,D2 группа стопы; остальное группа гильзы (сообщено пользователем). tube_stop_z условен по базе замера."
+      ],
+      "geometry_status": "unvalidated_approximation",
+      "attachment_permission": "excluded_by_default",
+      "physical_compatibility": "unknown"
+    },
+    {
+      "id": "T01-002",
+      "name": "Трубка с удлинённым приёмником пирамидки",
+      "source": "cards/T01-002_tube_receiver_v02.md",
+      "photos": [
+        "photos/1000026471.webp",
+        "photos/1000026472.webp",
+        "photos/1000026473.jpg"
+      ],
+      "local_base": "z=0 торец приёмника; +z к свободному концу трубки",
+      "fields": {
+        "D1": {
+          "value": 28,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null
+        },
+        "D2": {
+          "value": 40,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null
+        },
+        "D3": {
+          "value": 33,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null
+        },
+        "D0": {
+          "value": 30,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null
+        },
+        "h1": {
+          "value": 15,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null
+        },
+        "h2": {
+          "value": 45,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null
+        },
+        "S": {
+          "value": 8,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null
+        },
+        "p": {
+          "value": 8,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null,
+          "note": "Сообщённое наружное выступание; после сборки может отличаться."
+        },
+        "Di": {
+          "value": 25,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null
+        },
+        "H_raw": {
+          "value": "33/500",
+          "unit": "raw",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null,
+          "note": "Исходная запись; не диапазон полной длины."
+        },
+        "Dr": {
+          "value": null,
+          "unit": "mm",
+          "status": "?",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null
+        },
+        "H_total": {
+          "value": null,
+          "unit": "mm",
+          "status": "?",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null
+        },
+        "L_tube": {
+          "value": null,
+          "unit": "mm",
+          "status": "?",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null
+        },
+        "L_insert": {
+          "value": null,
+          "unit": "mm",
+          "status": "?",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null,
+          "note": "Фактическое вложение в конкретной сборке неизвестно."
+        },
+        "full_insertion_reported": {
+          "value": 33,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null,
+          "note": "По сообщению пользователя; не универсальный минимум монтажа."
+        },
+        "max_length_reported": {
+          "value": 500,
+          "unit": "mm",
+          "status": "M",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null,
+          "note": "База длины не уточнена: H_total или L_tube."
+        },
+        "wall_nominal": {
+          "value": 2.5,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null,
+          "note": "При концентричности (D0−Di)/2."
+        },
+        "head_band_nominal_length": {
+          "value": 30,
+          "unit": "mm",
+          "status": "R",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null,
+          "note": "h2−h1; не фактически доступная длина."
+        },
+        "head_band_usable_length": {
+          "value": null,
+          "unit": "mm",
+          "status": "?",
+          "source": "cards/T01-002_tube_receiver_v02.md",
+          "uncertainty_mm": null,
+          "note": "Нужны границы постоянного диаметра и исключения."
+        }
+      },
+      "unknowns": [
+        "H_total и L_tube конкретного образца",
+        "база максимальной длины 500",
+        "Dr",
+        "эффективная монтажная база приёмника",
+        "фактическое вложение",
+        "границы ровного пояска",
+        "артикул, точность, разрешение крепления"
+      ],
+      "notes": [
+        "Короткий вариант T01-003 — отдельный неизмеренный шаблон, не экземпляр.",
+        "Автоориентирование по двум интерфейсам, подробности AUTO_ORIENTATION.md."
+      ],
+      "interfaces": [
+        {
+          "id": "receiver",
+          "kind": "pyramid_receiver",
+          "face_z_mm": 0,
+          "outward_axis": [
+            0,
+            0,
+            -1
+          ],
+          "effective_mating_frame": null
+        },
+        {
+          "id": "tube_end",
+          "kind": "tube_end",
+          "diameter_mm": 30,
+          "face_z_expression": "H_total",
+          "outward_axis": [
+            0,
+            0,
+            1
+          ],
+          "actual_insertion_mm": null
+        }
+      ],
+      "attachment_candidates": [
+        {
+          "id": "A",
+          "diameter_mm": 33,
+          "nominal_interval_mm": [
+            15,
+            45
+          ],
+          "usable_interval_mm": null,
+          "status": "candidate_unverified",
+          "permission": "unknown"
+        },
+        {
+          "id": "B",
+          "diameter_mm": 30,
+          "nominal_interval_expression": [
+            "h2",
+            "H_total-L_insert"
+          ],
+          "usable_interval_mm": null,
+          "status": "candidate_unverified",
+          "permission": "unknown"
+        }
+      ],
+      "geometry_status": "unvalidated_approximation",
+      "attachment_permission": "unknown",
+      "physical_compatibility": "unknown"
+    }
+  ],
+  "assembly_observations": [
+    {
+      "ids": [
+        "G01-001",
+        "G01-002"
+      ],
+      "source": "cards/G01_RSU_010_008_v02.md",
+      "J": {
+        "value": 38,
+        "status": "M",
+        "unit": "mm",
+        "note": "Включает обе резьбы"
+      },
+      "g": {
+        "value": 5,
+        "status": "M",
+        "unit": "mm",
+        "note": "Между Dc и Dc, не минимальный зазор"
+      },
+      "sum_H_minus_J": {
+        "value": 17,
+        "status": "R",
+        "unit": "mm",
+        "note": "Не глубина вложения"
+      }
+    }
+  ],
+  "physical_full_assembly": null
+}

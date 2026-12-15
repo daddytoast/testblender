@@ -1,0 +1,152 @@
+{
+  "schema_version": "0.2-proposal",
+  "families": [
+    {
+      "id": "T01",
+      "kind": "tube",
+      "status": "existing_V2.09_math_plus_measured_receiver",
+      "measured_instances": 1,
+      "instances": [
+        "T01-002"
+      ],
+      "source": "cards/T01-002_tube_receiver_v02.md",
+      "variants": [
+        {
+          "id": "T01-001",
+          "kind": "plain_tube",
+          "status": "existing_math_not_measured"
+        },
+        {
+          "id": "T01-002",
+          "kind": "extended_receiver",
+          "status": "measured_incomplete",
+          "length_base": null
+        },
+        {
+          "id": "T01-003",
+          "kind": "short_receiver",
+          "status": "reported_unmeasured",
+          "max_length_reported_mm": 75,
+          "length_base": null,
+          "profile_rule": "tube starts immediately after head; h2=h1 symbolically, numeric h1 unknown",
+          "source": "cards/T01-002_tube_receiver_v02.md"
+        },
+        {
+          "id": null,
+          "kind": "pyramid_tube",
+          "status": "reserve_only"
+        }
+      ]
+    },
+    {
+      "id": "V01",
+      "kind": "profile_plus_local_ear",
+      "instances": [
+        "V01-001"
+      ]
+    },
+    {
+      "id": "D01",
+      "kind": "profile_two_receivers",
+      "instances": [
+        "D01-001",
+        "D01-002"
+      ],
+      "candidate_lengths_mm": [
+        40,
+        45,
+        50,
+        60,
+        65,
+        75,
+        80,
+        90
+      ],
+      "source": "cards/D01_family_v01.md",
+      "series_status": "E",
+      "formula": "L=H-40, H>=40 only; 35 separate; 60 measured instance only"
+    },
+    {
+      "id": "G01",
+      "kind": "socket_adapter",
+      "instances": [
+        "G01-001",
+        "G01-002"
+      ]
+    },
+    {
+      "id": "L01",
+      "kind": "liner_lock",
+      "instances": [
+        "L01-001"
+      ]
+    },
+    {
+      "id": "P01",
+      "kind": "socket_valve",
+      "instances": [
+        "P01-001"
+      ]
+    },
+    {
+      "id": "R01",
+      "kind": "rotation_translation",
+      "instances": [
+        "R01-001"
+      ],
+      "groups": {
+        "socket": [
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "ear",
+          "tube"
+        ],
+        "foot": [
+          "D1",
+          "D2",
+          "foot"
+        ]
+      },
+      "theta_limits_deg": null,
+      "stroke_mm": null
+    },
+    {
+      "id": "S01",
+      "kind": "shock",
+      "status": "concept_only"
+    },
+    {
+      "id": null,
+      "kind": "vacuum_pump",
+      "status": "concept_only",
+      "note": "Код пока не согласован; не путать с P01"
+    },
+    {
+      "id": "E01",
+      "kind": "offset_adapter",
+      "status": "no_sample"
+    },
+    {
+      "id": "F01",
+      "kind": "foot",
+      "source": "cards/F01_foot_measurement_method_v02.md",
+      "status": "method_only",
+      "parameters": {
+        "Hf": null,
+        "Af": null,
+        "Ap": null,
+        "Am": null,
+        "Al": null,
+        "Wf": null
+      }
+    },
+    {
+      "id": "K01",
+      "kind": "knee",
+      "status": "catalog_only",
+      "entries": 24
+    }
+  ]
+}

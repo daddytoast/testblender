@@ -1,0 +1,371 @@
+{
+  "schema_version": "0.1-proposal",
+  "source": "S08, редакция 0.2",
+  "scope": "Перенос каталожной таблицы; чертежи и противоречия см. карточку S08. Не подтверждённые модели коллизий.",
+  "entries": [
+    {
+      "model": "5К1",
+      "mechanism": "4-зв. полицентр.",
+      "mass_g": 645,
+      "max_flexion_deg": 125,
+      "build_height_mm": null,
+      "IP": null,
+      "photos": [
+        "photos/1000026425.jpg"
+      ],
+      "notes": "Изменяемый центр вращения",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К1-2024",
+      "mechanism": "4-зв. полицентр.",
+      "mass_g": 645,
+      "max_flexion_deg": 125,
+      "build_height_mm": null,
+      "IP": null,
+      "photos": [
+        "photos/1000026425.jpg"
+      ],
+      "notes": "Дистально под трубку 30 мм; нет нижней пирамидки",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К2",
+      "mechanism": "моноцентр.",
+      "mass_g": 485,
+      "max_flexion_deg": 150,
+      "build_height_mm": null,
+      "IP": null,
+      "photos": [
+        "photos/1000026426.webp"
+      ],
+      "notes": "Торможение под нагрузкой",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К3",
+      "mechanism": "моноцентр.",
+      "mass_g": 580,
+      "max_flexion_deg": 120,
+      "build_height_mm": null,
+      "IP": null,
+      "photos": [
+        "photos/1000026426.webp"
+      ],
+      "notes": "Ручной замок",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К40",
+      "mechanism": "моноцентр.",
+      "mass_g": 285,
+      "max_flexion_deg": 140,
+      "build_height_mm": null,
+      "IP": null,
+      "photos": [
+        "photos/1000026427.webp"
+      ],
+      "notes": "Ручной замок; дистально 30 мм",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К41-АКВА",
+      "mechanism": "моноцентр.",
+      "mass_g": 275,
+      "max_flexion_deg": 135,
+      "build_height_mm": null,
+      "IP": null,
+      "photos": [
+        "photos/1000026427.webp"
+      ],
+      "notes": "Ручной замок; купальное исполнение",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К66",
+      "mechanism": "пневм. 4-зв.",
+      "mass_g": 820,
+      "max_flexion_deg": 135,
+      "build_height_mm": 200,
+      "IP": null,
+      "photos": [
+        "photos/1000026428.jpg"
+      ],
+      "notes": "Сдвижная пирамидка; дистально 30 мм",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К78",
+      "mechanism": "пневм. 4-зв.",
+      "mass_g": 650,
+      "max_flexion_deg": 140,
+      "build_height_mm": 163,
+      "IP": null,
+      "photos": [
+        "photos/1000026429.webp"
+      ],
+      "notes": "Сдвижная пирамидка; дистально 30 мм",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К95",
+      "mechanism": "пневм. 5-зв.",
+      "mass_g": 880,
+      "max_flexion_deg": 135,
+      "build_height_mm": 180,
+      "IP": null,
+      "photos": [
+        "photos/1000026430.jpg"
+      ],
+      "notes": "Подрессоривание; сдвижная пирамидка; дистально 30 мм",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К60",
+      "mechanism": "гидр. 4-зв.",
+      "mass_g": 1000,
+      "max_flexion_deg": 145,
+      "build_height_mm": 212,
+      "IP": null,
+      "photos": [
+        "photos/1000026431.jpg"
+      ],
+      "notes": "Регулировка подосоустойчивости; сдвижная пирамидка; дистально 30 мм",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К92",
+      "mechanism": "пневм. моноцентр.",
+      "mass_g": 840,
+      "max_flexion_deg": 146,
+      "build_height_mm": 205,
+      "IP": null,
+      "photos": [
+        "photos/1000026432.webp"
+      ],
+      "notes": "Торможение под нагрузкой; дистально 30 мм",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К6+L",
+      "mechanism": "гидр. 6-зв.",
+      "mass_g": 960,
+      "max_flexion_deg": 160,
+      "build_height_mm": 185,
+      "IP": null,
+      "photos": [
+        "photos/1000026433.webp"
+      ],
+      "notes": "Замок; подрессоривание до 5°; купальное применение по каталогу",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "5К80",
+      "mechanism": "гидр. моноцентр.",
+      "mass_g": 1243,
+      "max_flexion_deg": 120,
+      "build_height_mm": 276,
+      "IP": null,
+      "photos": [
+        "photos/1000026434.jpg"
+      ],
+      "notes": "Верх: пирамидка или резьба; дистально 30 мм; два режима",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "NK-6",
+      "mechanism": "гидр. 6-зв.",
+      "mass_g": 920,
+      "max_flexion_deg": 170,
+      "build_height_mm": 170,
+      "IP": null,
+      "photos": [
+        "photos/1000026436.jpg",
+        "photos/1000026437.jpg"
+      ],
+      "notes": "Пирамидка; без ручного замка",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "NK-6+L",
+      "mechanism": "гидр. 6-зв.",
+      "mass_g": 970,
+      "max_flexion_deg": 170,
+      "build_height_mm": 170,
+      "IP": null,
+      "photos": [
+        "photos/1000026436.jpg",
+        "photos/1000026437.jpg"
+      ],
+      "notes": "Пирамидка; ручной замок",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "NK-6SH",
+      "mechanism": "гидр. 6-зв.",
+      "mass_g": 960,
+      "max_flexion_deg": 170,
+      "build_height_mm": 164,
+      "IP": null,
+      "photos": [
+        "photos/1000026436.jpg",
+        "photos/1000026437.jpg"
+      ],
+      "notes": "Резьба; без ручного замка",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "NK-6SH+L",
+      "mechanism": "гидр. 6-зв.",
+      "mass_g": 1010,
+      "max_flexion_deg": 170,
+      "build_height_mm": 164,
+      "IP": null,
+      "photos": [
+        "photos/1000026436.jpg",
+        "photos/1000026437.jpg"
+      ],
+      "notes": "Резьба; ручной замок",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "KS3-00-KNEE1-KT",
+      "mechanism": "микропроц. гидр. одноосный",
+      "mass_g": 1235,
+      "max_flexion_deg": 125,
+      "build_height_mm": 235,
+      "IP": "IP67",
+      "photos": [
+        "photos/1000026438.webp"
+      ],
+      "notes": "Plié 3.0; пирамидка; сменный аккумулятор",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "KD3-00-KNEE2-KT",
+      "mechanism": "микропроц. гидр. одноосный",
+      "mass_g": 1243,
+      "max_flexion_deg": 117,
+      "build_height_mm": 223,
+      "IP": "IP67",
+      "photos": [
+        "photos/1000026438.webp"
+      ],
+      "notes": "Plié 3.0; резьба; сменный аккумулятор",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "QNX0010",
+      "mechanism": "микропроц. гидр.",
+      "mass_g": 1655,
+      "max_flexion_deg": 135,
+      "build_height_mm": 216,
+      "IP": "IP67",
+      "photos": [
+        "photos/1000026439.webp"
+      ],
+      "notes": "Quattro; пирамидка; кнопка; магнитная зарядка",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "QNX0011",
+      "mechanism": "микропроц. гидр.",
+      "mass_g": 1655,
+      "max_flexion_deg": 135,
+      "build_height_mm": 210,
+      "IP": "IP67",
+      "photos": [
+        "photos/1000026439.webp"
+      ],
+      "notes": "Quattro; резьба; кнопка; магнитная зарядка",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "NE-Z41",
+      "mechanism": "микропроц. 4-зв.",
+      "mass_g": 1510,
+      "max_flexion_deg": 180,
+      "build_height_mm": 295,
+      "IP": "IP44",
+      "photos": [
+        "photos/1000026440.webp"
+      ],
+      "notes": "ALLUX; пирамидка; дополнительный аккумулятор",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "NE-Z41(SH)",
+      "mechanism": "микропроц. 4-зв.",
+      "mass_g": 1520,
+      "max_flexion_deg": 180,
+      "build_height_mm": 287,
+      "IP": "IP44",
+      "photos": [
+        "photos/1000026440.webp"
+      ],
+      "notes": "ALLUX; резьба; дополнительный аккумулятор",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    },
+    {
+      "model": "ILK",
+      "mechanism": "микропроц. активный привод",
+      "mass_g": 2400,
+      "max_flexion_deg": 120,
+      "build_height_mm": 276,
+      "IP": "IP44",
+      "photos": [
+        "photos/1000026441.webp"
+      ],
+      "notes": "Intuy; пирамидка; активный силовой привод",
+      "status": "K",
+      "source": "cards/S08_Antares_catalog_V2_09_A_v02.md",
+      "geometry_status": "unknown"
+    }
+  ]
+}

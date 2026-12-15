@@ -1,0 +1,2 @@
+PASS: original ZIP SHA-256; original eight component records and assembly observations unchanged; old cards/history/photos/reference byte-identical; 9 unique IDs; 152 fields, CSV matches JSON values/status; 24 unchanged knee entries; 43 photo hashes and sizes; 25 card hash matches; component/source paths; T01 unknowns and conditional arithmetic.
+Not run: mathematical auto-orientation, Blender geometry tests, VPS/Git, manufacturer or physical validation. No code implementation in A.
