@@ -1,0 +1,801 @@
+{
+  "version": 1,
+  "sources": {
+    "S09": [
+      "S09_streifeneder.docx",
+      "ba80f20a2f641691fcb08005f3325da94196936d13dddc3f81b1431e7dfaf2cd"
+    ],
+    "S11": [
+      "S11_metiz.pdf",
+      "3594d3d4a04a31e9dce05359c67aefac97182c07ff4006aff12ae8673f580b73"
+    ],
+    "S14": [
+      "S14_ottobock_2024.pdf",
+      "ab182cf75b49085c56f5670877e57e4c96715e70b5443cce8cd5bb2c92563baf"
+    ]
+  },
+  "cards": [
+    {
+      "id": "S09-T098-1118d0eaaa",
+      "revision": 1,
+      "brand": "Streifeneder",
+      "article": "28A3/A300",
+      "name": "Трубка из легкого сплава, -Алюминий-, Ø 34 мм",
+      "family": "T01",
+      "source": "S09",
+      "locator": "Модульные элементы, таблица 98, строка 2, абз. 4693",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "tube": {
+          "meaning": "Ø трубки",
+          "value": 34,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "size": {
+          "meaning": "Второй размер трубки",
+          "value": 6,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "stock": {
+          "meaning": "Длина заготовки",
+          "value": 300,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        }
+      },
+      "status": "manual",
+      "reason": "Наружный Ø явно не указан. Сверьте на детали",
+      "scope": "Только трубчатый участок",
+      "measure": "Посадки с двух концов, свободная длина, переход головки и винты"
+    },
+    {
+      "id": "S09-T099-1765e72587",
+      "revision": 1,
+      "brand": "Streifeneder",
+      "article": "15A2/A200",
+      "name": "Несущий модуль -Алюминий-, Ø 30 мм",
+      "family": "T01",
+      "source": "S09",
+      "locator": "Модульные элементы, таблица 99, строка 2, абз. 4716",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "tube": {
+          "meaning": "Ø трубки",
+          "value": 30,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "size": {
+          "meaning": "Второй размер трубки",
+          "value": 2.5,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "range": {
+          "meaning": "Рабочая высота",
+          "value": [
+            78,
+            214
+          ],
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        }
+      },
+      "status": "manual",
+      "reason": "Наружный Ø явно не указан. Сверьте на детали",
+      "scope": "Только трубчатый участок",
+      "measure": "Посадки с двух концов, свободная длина, переход головки и винты"
+    },
+    {
+      "id": "S09-T099-1ba1c96838",
+      "revision": 1,
+      "brand": "Streifeneder",
+      "article": "15A2/A400",
+      "name": "Несущий модуль -Алюминий-, Ø 30 мм",
+      "family": "T01",
+      "source": "S09",
+      "locator": "Модульные элементы, таблица 99, строка 3, абз. 4716",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "tube": {
+          "meaning": "Ø трубки",
+          "value": 30,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "size": {
+          "meaning": "Второй размер трубки",
+          "value": 2.5,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "range": {
+          "meaning": "Рабочая высота",
+          "value": [
+            78,
+            414
+          ],
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        }
+      },
+      "status": "manual",
+      "reason": "Наружный Ø явно не указан. Сверьте на детали",
+      "scope": "Только трубчатый участок",
+      "measure": "Посадки с двух концов, свободная длина, переход головки и винты"
+    },
+    {
+      "id": "S09-T110-3db81b116c",
+      "revision": 1,
+      "brand": "Streifeneder",
+      "article": "11A11/A",
+      "name": "Винтовой адаптер с зажимным хомутом, Ø 30 мм",
+      "family": "V01",
+      "source": "S09",
+      "locator": "Модульные элементы, таблица 110, строка 2, абз. 4997",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "work": {
+          "meaning": "Рабочая высота",
+          "value": 14,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "compatible": {
+          "meaning": "Ø совместимой трубки",
+          "value": 30,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "total": {
+          "meaning": "Общая высота",
+          "value": 47,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        }
+      },
+      "status": "manual",
+      "reason": "Ø трубки не задаёт Ø корпуса",
+      "scope": "Упрощённый наружный габарит",
+      "measure": "Зажим, прорезь, ухо, азимут и доступ ключа"
+    },
+    {
+      "id": "S09-T110-1974ff5bae",
+      "revision": 1,
+      "brand": "Streifeneder",
+      "article": "11A11/T",
+      "name": "Винтовой адаптер с зажимным хомутом, Ø 30 мм",
+      "family": "V01",
+      "source": "S09",
+      "locator": "Модульные элементы, таблица 110, строка 3, абз. 4997",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "work": {
+          "meaning": "Рабочая высота",
+          "value": 14,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "compatible": {
+          "meaning": "Ø совместимой трубки",
+          "value": 30,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "total": {
+          "meaning": "Общая высота",
+          "value": 47,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        }
+      },
+      "status": "manual",
+      "reason": "Ø трубки не задаёт Ø корпуса",
+      "scope": "Упрощённый наружный габарит",
+      "measure": "Зажим, прорезь, ухо, азимут и доступ ключа"
+    },
+    {
+      "id": "S09-T106-f5af2afc19",
+      "revision": 1,
+      "brand": "Streifeneder",
+      "article": "11A250/T",
+      "name": "Винтовой адаптер с зажимным хомутом -Титан-, Ø 34 мм",
+      "family": "V01",
+      "source": "S09",
+      "locator": "Модульные элементы, таблица 106, строка 2, абз. 4914",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "work": {
+          "meaning": "Рабочая высота",
+          "value": 16,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "compatible": {
+          "meaning": "Ø совместимой трубки",
+          "value": 34,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "total": {
+          "meaning": "Общая высота",
+          "value": 55,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        }
+      },
+      "status": "manual",
+      "reason": "Ø трубки не задаёт Ø корпуса",
+      "scope": "Упрощённый наружный габарит",
+      "measure": "Зажим, прорезь, ухо, азимут и доступ ключа"
+    },
+    {
+      "id": "S09-T121-f717d03c0d",
+      "revision": 1,
+      "brand": "Streifeneder",
+      "article": "10A50/A32",
+      "name": "Двойной адаптер -Алюминий-",
+      "family": "D01",
+      "source": "S09",
+      "locator": "Модульные элементы, таблица 121, строка 2, абз. 5259",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "work": {
+          "meaning": "Рабочая высота",
+          "value": 32,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        }
+      },
+      "status": "manual",
+      "reason": "Рабочая высота не задаёт видимую длину",
+      "scope": "Упрощённый наружный габарит",
+      "measure": "Фазы обоих торцов, сдвиг осей, профиль середины"
+    },
+    {
+      "id": "S09-T121-a788350d08",
+      "revision": 1,
+      "brand": "Streifeneder",
+      "article": "10A50/A45",
+      "name": "Двойной адаптер -Алюминий-",
+      "family": "D01",
+      "source": "S09",
+      "locator": "Модульные элементы, таблица 121, строка 5, абз. 5259",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "work": {
+          "meaning": "Рабочая высота",
+          "value": 45,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        }
+      },
+      "status": "manual",
+      "reason": "Рабочая высота не задаёт видимую длину",
+      "scope": "Упрощённый наружный габарит",
+      "measure": "Фазы обоих торцов, сдвиг осей, профиль середины"
+    },
+    {
+      "id": "S09-T349-f5c6aa818d",
+      "revision": 1,
+      "brand": "Streifeneder",
+      "article": "20S1",
+      "name": "Замок серии 200",
+      "family": "L01",
+      "source": "S09",
+      "locator": "Системы блокировки, таблица 349, строка 2, абз. 12076 · высота абз. 12061",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "work": {
+          "meaning": "Примерная рабочая высота",
+          "value": 30,
+          "unit": "мм",
+          "source": "S09",
+          "status": "verified",
+          "conflict": false
+        },
+        "button": {
+          "meaning": "Положение кнопки",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "stroke": {
+          "meaning": "Ход",
+          "value": null,
+          "unit": "мм",
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        },
+        "access": {
+          "meaning": "Доступ пальца",
+          "value": null,
+          "unit": null,
+          "source": "S09",
+          "status": "unknown",
+          "conflict": false
+        }
+      },
+      "status": "reference",
+      "reason": "Габарит замка и положение кнопки неизвестны",
+      "scope": "Вставка запрещена",
+      "measure": "Доступ, траектория привода, штыря или ремня"
+    },
+    {
+      "id": "S11-P059-41b297f52c",
+      "revision": 1,
+      "brand": "METIZ",
+      "article": "7H13CE",
+      "name": "Адаптер гильзовый фланцевый резьбовой, без адаптера",
+      "family": "G01",
+      "source": "S11",
+      "locator": "PDF 59, печ. 57 · Европа",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S11",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S11",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S11",
+          "status": "unknown",
+          "conflict": false
+        },
+        "height": {
+          "meaning": "Строительная высота",
+          "value": 10,
+          "unit": "мм",
+          "source": "S11",
+          "status": "verified",
+          "conflict": false
+        },
+        "pitch": {
+          "meaning": "Межосевое",
+          "value": 36,
+          "unit": "мм",
+          "source": "S11",
+          "status": "verified",
+          "conflict": true
+        }
+      },
+      "status": "conflict",
+      "reason": "Один артикул, межосевые 36 и 38,2 мм",
+      "scope": "Вставка запрещена",
+      "measure": "Оси, шаг, лепестки и пластина, положение винтов"
+    },
+    {
+      "id": "S11-P059-e1c8010a32",
+      "revision": 1,
+      "brand": "METIZ",
+      "article": "7H13CE",
+      "name": "Адаптер гильзовый фланцевый резьбовой, без адаптера",
+      "family": "G01",
+      "source": "S11",
+      "locator": "PDF 59, печ. 57 · Россия",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S11",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S11",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S11",
+          "status": "unknown",
+          "conflict": false
+        },
+        "height": {
+          "meaning": "Строительная высота",
+          "value": 10,
+          "unit": "мм",
+          "source": "S11",
+          "status": "verified",
+          "conflict": false
+        },
+        "pitch": {
+          "meaning": "Межосевое",
+          "value": 38.2,
+          "unit": "мм",
+          "source": "S11",
+          "status": "verified",
+          "conflict": true
+        }
+      },
+      "status": "conflict",
+      "reason": "Один артикул, межосевые 36 и 38,2 мм",
+      "scope": "Вставка запрещена",
+      "measure": "Оси, шаг, лепестки и пластина, положение винтов"
+    },
+    {
+      "id": "S14-P142-d91ff3ff5a",
+      "revision": 1,
+      "brand": "Ottobock",
+      "article": "2R57/2R58",
+      "name": "Несущий модуль, 30 мм, титан",
+      "family": "T01",
+      "source": "S14",
+      "locator": "PDF 142, печ. 142 · заголовок и таблица",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S14",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S14",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S14",
+          "status": "unknown",
+          "conflict": false
+        },
+        "title": {
+          "meaning": "Ø в заголовке",
+          "value": 30,
+          "unit": "мм",
+          "source": "S14",
+          "status": "verified",
+          "conflict": true
+        },
+        "table": {
+          "meaning": "Ø в таблице",
+          "value": 34,
+          "unit": "мм",
+          "source": "S14",
+          "status": "verified",
+          "conflict": true
+        }
+      },
+      "status": "conflict",
+      "reason": "Противоречие Ø30 и Ø34 мм",
+      "scope": "Вставка запрещена",
+      "measure": "Посадки с двух концов, свободная длина, переход головки и винты"
+    },
+    {
+      "id": "S14-P208-a6be083f1d",
+      "revision": 1,
+      "brand": "Ottobock",
+      "article": "2R57/2R58",
+      "name": "Несущий модуль для протеза голени, 30 мм, титан",
+      "family": "T01",
+      "source": "S14",
+      "locator": "PDF 208, печ. 208 · заголовок и таблица",
+      "fields": {
+        "outer": {
+          "meaning": "Наружный Ø",
+          "value": null,
+          "unit": "мм",
+          "source": "S14",
+          "status": "unknown",
+          "conflict": false
+        },
+        "visible": {
+          "meaning": "Видимая длина",
+          "value": null,
+          "unit": "мм",
+          "source": "S14",
+          "status": "unknown",
+          "conflict": false
+        },
+        "sides": {
+          "meaning": "Выступы",
+          "value": null,
+          "unit": null,
+          "source": "S14",
+          "status": "unknown",
+          "conflict": false
+        },
+        "title": {
+          "meaning": "Ø в заголовке",
+          "value": 30,
+          "unit": "мм",
+          "source": "S14",
+          "status": "verified",
+          "conflict": true
+        },
+        "table": {
+          "meaning": "Ø в таблице",
+          "value": 34,
+          "unit": "мм",
+          "source": "S14",
+          "status": "verified",
+          "conflict": true
+        }
+      },
+      "status": "conflict",
+      "reason": "Противоречие Ø30 и Ø34 мм",
+      "scope": "Вставка запрещена",
+      "measure": "Посадки с двух концов, свободная длина, переход головки и винты"
+    }
+  ]
+}

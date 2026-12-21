@@ -1,0 +1,15 @@
+from pathlib import Path
+bpy.ops.wm.open_mainfile(filepath=str(Path.cwd()/"assembly.blend"),load_ui=False,use_scripts=False)
+scene=bpy.context.scene
+expect("no inherited selection",True,not addon._choices and not loops())
+choose(list(addon.selection.options(state()))[1])
+verify()
+action("REMOVE")
+expect("removed",True,not loops() and not addon._choices)
+expect("foreign","old",scene.objects["Foreign"]["nakladka_d73_uid"])
+addon.unregister()
+expect("handlers removed",True,addon._handler is None and addon.clear_choices not in bpy.app.handlers.load_pre)
+addon.register()
+expect("one handler",True,addon._handler is not None and bpy.app.handlers.load_pre.count(addon.clear_choices)==1)
+expect("no libraries",False,addon.book_path().exists() or addon.library_path().exists())
+save("b.json",{})
